@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Detection Results</title>
+
+    <style>
+
+        body {
+            margin: 0;
+
+            font-family: Arial, sans-serif;
+
+            background:
+                url("https://dynamic-media-cdn.tripadvisor.com/media/photo-o/14/6b/f7/59/homestead-animal-farm.jpg?w=900&h=500&s=1")
+                no-repeat center center fixed;
+
+            background-size: cover;
+
+            color: white;
+        }
+
+
+        /* Dark overlay */
+
+        body::before {
+
+            content: "";
+
+            position: fixed;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            background: rgba(0, 0, 0, 0.7);
+
+            z-index: -1;
+        }
+
+
+        /* Navbar */
+
+        nav {
+
+            padding: 15px 40px;
+
+            display: flex;
+
+            justify-content: space-between;
+        }
+
+
+        nav a {
+
+            color: white;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+
+        nav a:hover {
+
+            color: #00ff88;
+        }
+
+
+        /* Result Box */
+
+        .result-box {
+
+            width: 70%;
+
+            max-width: 1000px;
+
+            margin: 60px auto;
+
+            padding: 40px;
+
+            background: rgba(255, 255, 255, 0.1);
+
+            backdrop-filter: blur(8px);
+
+            border-radius: 15px;
+
+            text-align: center;
+        }
+
+
+        .result-box h2 {
+
+            color: #00ff88;
+
+            margin-bottom: 25px;
+        }
+
+
+        .result-box h3 {
+
+            margin-top: 20px;
+        }
+
+
+        /* ================================================= */
+        /* ALERT BOX & BUZZER */
+        /* ================================================= */
+
+        .alert-box {
+            padding: 22px 25px;
+            margin: 20px auto 30px auto;
+            width: 75%;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .alert-box-high {
+            background: rgba(255, 0, 0, 0.28);
+            border: 2px solid #ff3333;
+            color: #ff5555;
+            animation: alertPulseHigh 1s infinite alternate;
+        }
+
+        .alert-box-medium {
+            background: rgba(255, 165, 0, 0.25);
+            border: 2px solid #ffaa00;
+            color: #ffbb33;
+            animation: alertPulseMedium 1.2s infinite alternate;
+        }
+
+        @keyframes alertPulseHigh {
+            from {
+                box-shadow: 0 0 8px rgba(255, 50, 50, 0.5);
+                transform: scale(1);
+            }
+            to {
+                box-shadow: 0 0 28px rgba(255, 50, 50, 0.95);
+                transform: scale(1.015);
+            }
+        }
+
+        @keyframes alertPulseMedium {
+            from {
+                box-shadow: 0 0 8px rgba(255, 170, 0, 0.4);
+            }
+            to {
+                box-shadow: 0 0 22px rgba(255, 170, 0, 0.85);
+            }
+        }
+
+        .alert-title {
+            font-size: 22px;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .alert-desc {
+            font-size: 15px;
+            opacity: 0.95;
+            display: block;
+            margin-bottom: 12px;
+            font-weight: normal;
+        }
+
+        /* Alert Sound Button */
+        .sound-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            padding: 12px 28px;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .sound-button-high {
+            background: #ff3333;
+            box-shadow: 0 4px 15px rgba(255, 51, 51, 0.4);
+        }
+
+        .sound-button-high:hover {
+            background: #ff5555;
+            transform: translateY(-2px);
+        }
+
+        .sound-button-medium {
+            background: #e69500;
+            box-shadow: 0 4px 15px rgba(230, 149, 0, 0.4);
+        }
+
+        .sound-button-medium:hover {
+            background: #ffaa1a;
+            transform: translateY(-2px);
+        }
+
+
+        /* ================================================= */
+        /* IMAGE */
+        /* ================================================= */
+
+        .result-image {
+
+            width: 80%;
+
+            max-width: 700px;
+
+            border-radius: 10px;
+
+            margin-bottom: 20px;
+
+            box-shadow:
+                0 0 15px rgba(0, 0, 0, 0.5);
+        }
+
+
+
+
+        /* ================================================= */
+        /* ANIMAL LIST */
+        /* ================================================= */
+
+        .animal-list {
+
+            margin: 20px auto;
+
+            width: 60%;
+        }
+
+
+        .animal-item {
+
+            background:
+                rgba(255, 255, 255, 0.12);
+
+            margin: 8px 0;
+
+            padding: 12px;
+
+            border-radius: 8px;
+
+            font-size: 16px;
+        }
+
+
+        .animal-item strong {
+
+            color: #00ff88;
+
+            margin-right: 8px;
+        }
+
+
+        /* ================================================= */
+        /* TOTAL */
+        /* ================================================= */
+
+        .total-box {
+
+            margin-top: 25px;
+
+            padding: 15px;
+
+            background:
+                rgba(0, 255, 136, 0.10);
+
+            border-radius: 10px;
+
+            font-size: 20px;
+
+            font-weight: bold;
+        }
+
+
+        /* ================================================= */
+        /* RISK */
+        /* ================================================= */
+
+        .risk {
+
+            font-size: 22px;
+
+            font-weight: bold;
+
+            margin-top: 20px;
+
+            padding: 15px;
+
+            border-radius: 10px;
+        }
+
+
+        .risk-low {
+
+            color: #00ff88;
+
+            background:
+                rgba(0, 255, 136, 0.10);
+        }
+
+
+        .risk-medium {
+
+            color: #ffd700;
+
+            background:
+                rgba(255, 215, 0, 0.10);
+        }
+
+
+        .risk-high {
+
+            color: #ff4444;
+
+            background:
+                rgba(255, 0, 0, 0.15);
+        }
+
+
+        .back-button {
+
+            display: inline-block;
+
+            margin-top: 25px;
+            margin-right: 10px;
+
+            padding: 12px 25px;
+
+            background: #00ff88;
+
+            color: black;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+        }
+
+
+        .back-button:hover {
+
+            background: white;
+        }
+
+        .secondary-btn {
+            display: inline-block;
+            margin-top: 25px;
+            margin-right: 10px;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.2s;
+        }
+
+        .secondary-btn:hover {
+            background: rgba(0, 255, 136, 0.2);
+            border-color: #00ff88;
+            color: #00ff88;
+        }
+
+
+        /* ================================================= */
+        /* RESPONSIVE */
+        /* ================================================= */
+
+        @media (max-width: 768px) {
+
+            .result-box {
+
+                width: 85%;
+
+                padding: 25px;
+            }
+
+
+            .result-image {
+
+                width: 100%;
+            }
+
+
+            .animal-list {
+
+                width: 90%;
+            }
+
+
+            .alert-box {
+
+                width: 90%;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================================================= -->
+<!-- NAVIGATION -->
+<!-- ================================================= -->
+
+<nav>
+
+    <a href="/dashboard">
+        🐾 FarmGuard AI
+    </a>
+
+    <div>
+        <a href="/dashboard" style="margin-left: 20px;">Dashboard</a>
+        <a href="/performance" style="margin-left: 20px;">Performance Analysis</a>
+        <a href="/history" style="margin-left: 20px;">History Logs</a>
+    </div>
+
+</nav>
+
+
+<!-- ================================================= -->
+<!-- RESULT BOX -->
+<!-- ================================================= -->
+
+<div class="result-box">
+
+
+    <h2>
+        Detection Results
+    </h2>
+
+
+    <!-- ================================================= -->
+    <!-- INTRUSION BUZZ ALERT -->
+    <!-- ================================================= -->
+
+    {% if alert %}
+
+    <div class="alert-box {% if risk == 'High' %}alert-box-high{% else %}alert-box-medium{% endif %}">
+
+        {% if risk == 'High' %}
+            <div class="alert-title">🚨 CRITICAL BUZZ ALERT: HIGH RISK ANIMAL DETECTED!</div>
+            <span class="alert-desc">
+                High-risk predator or dangerous wildlife detected. Machine buzzer activated!
+            </span>
+            <button
+                class="sound-button sound-button-high"
+                onclick="playBuzzAlert('High')"
+            >
+                🔊 PLAY HIGH RISK BUZZER
+            </button>
+        {% elif risk == 'Medium' %}
+            <div class="alert-title">⚠️ WARNING BUZZ ALERT: MEDIUM RISK ANIMAL DETECTED!</div>
+            <span class="alert-desc">
+                Medium-risk field intrusion detected (livestock/crop damager). Machine buzzer activated!
+            </span>
+            <button
+                class="sound-button sound-button-medium"
+                onclick="playBuzzAlert('Medium')"
+            >
+                🔊 PLAY MEDIUM RISK BUZZER
+            </button>
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- ================================================= -->
+    <!-- PROCESSED IMAGE -->
+    <!-- ================================================= -->
+
+    {% if image %}
+
+        <h3>
+            Processed Image
+        </h3>
+
+
+        <img
+            class="result-image"
+            src="{{ url_for('static', filename=image) }}"
+            alt="Animal Detection Result"
+        >
+
+    {% endif %}
+
+
+
+
+    <!-- ================================================= -->
+    <!-- DETECTED ANIMALS -->
+    <!-- ================================================= -->
+
+    <h3>
+        Detected Animals
+    </h3>
+
+
+    {% if animals %}
+
+        <div class="animal-list">
+
+            {% for animal, count in animals.items() %}
+
+                <div class="animal-item">
+
+                    <strong>
+                        {{ count }}
+                    </strong>
+
+                    {{ animal }}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <p>
+            No animals detected.
+        </p>
+
+    {% endif %}
+
+
+    <!-- ================================================= -->
+    <!-- TOTAL -->
+    <!-- ================================================= -->
+
+    <div class="total-box">
+
+        Total Animals Detected:
+        {{ total }}
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- RISK LEVEL -->
+    <!-- ================================================= -->
+
+    <div
+        class="risk
+        {% if risk == 'Low' %}
+
+            risk-low
+
+        {% elif risk == 'Medium' %}
+
+            risk-medium
+
+        {% else %}
+
+            risk-high
+
+        {% endif %}
+        "
+    >
+
+        Risk Level:
+        {{ risk }}
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- ACTION BUTTONS -->
+    <!-- ================================================= -->
+
+    <div style="margin-top: 25px;">
+        <a
+            href="/dashboard"
+            class="back-button"
+        >
+            ← Upload Another Image
+        </a>
+
+        <a
+            href="/performance"
+            class="secondary-btn"
+        >
+            📊 Performance Analytics
+        </a>
+
+        <a
+            href="/history"
+            class="secondary-btn"
+        >
+            📜 Detection History
+        </a>
+    </div>
+
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- BUZZ ALERT SOUND SYNTHESIZER -->
+<!-- ================================================= -->
+
+<script>
+
+function playBuzzAlert(riskLevel) {
+
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContext) {
+        console.warn("AudioContext not supported by this browser.");
+        return;
+    }
+
+    try {
+        const audioCtx = new AudioContext();
+
+        if (audioCtx.state === "suspended") {
+            audioCtx.resume();
+        }
+
+        // Helper to synthesize authentic electronic buzzer pulse
+        function buzzPulse(freq, startTime, duration) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            // Sawtooth waveform creates authentic harsh electronic buzzer tone
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(freq, startTime);
+
+            // Envelope to avoid clicks & punch buzzing tone
+            gain.gain.setValueAtTime(0.01, startTime);
+            gain.gain.linearRampToValueAtTime(0.35, startTime + 0.02);
+            gain.gain.setValueAtTime(0.35, startTime + duration - 0.02);
+            gain.gain.linearRampToValueAtTime(0.01, startTime + duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(startTime);
+            osc.stop(startTime + duration);
+        }
+
+        const now = audioCtx.currentTime + 0.05;
+
+        if (riskLevel === "High") {
+            // 3 urgent alternating dual-frequency buzzer pulses
+            buzzPulse(850, now, 0.18);
+            buzzPulse(1200, now + 0.22, 0.18);
+
+            buzzPulse(850, now + 0.44, 0.18);
+            buzzPulse(1200, now + 0.66, 0.18);
+
+            buzzPulse(850, now + 0.88, 0.22);
+            buzzPulse(1200, now + 1.12, 0.25);
+
+            setTimeout(() => { audioCtx.close(); }, 1800);
+
+        } else {
+            // Medium Risk: 2 distinct warning buzzer pulses
+            buzzPulse(700, now, 0.25);
+            buzzPulse(700, now + 0.35, 0.25);
+
+            setTimeout(() => { audioCtx.close(); }, 1200);
+        }
+
+    } catch (err) {
+        console.error("Error playing buzz sound:", err);
+    }
+}
+
+// Auto-trigger buzz alert on page load if alert is active
+{% if alert %}
+window.addEventListener("DOMContentLoaded", function() {
+    playBuzzAlert("{{ risk }}");
+
+    // Also trigger on first interaction if browser blocked initial autoplay
+    const triggerOnInteraction = function() {
+        playBuzzAlert("{{ risk }}");
+        window.removeEventListener("click", triggerOnInteraction);
+        window.removeEventListener("keydown", triggerOnInteraction);
+    };
+
+    window.addEventListener("click", triggerOnInteraction);
+    window.addEventListener("keydown", triggerOnInteraction);
+});
+{% endif %}
+
+</script>
+
+
+</body>
+
+</html>

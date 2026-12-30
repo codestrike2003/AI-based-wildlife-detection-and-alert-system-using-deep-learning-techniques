@@ -1,0 +1,17 @@
+path: dataset
+
+train: train
+val: test
+
+names:
+  0: bear
+  1: bull
+  2: camel
+  3: cow
+  4: deer
+  5: elephant
+  6: goat
+  7: horse
+  8: lion
+  9: tiger
+  10: zebra

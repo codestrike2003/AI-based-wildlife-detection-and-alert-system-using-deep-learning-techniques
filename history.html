@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detection History & Incident Audit - FarmGuard AI</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #0a0e17;
+            --card-bg: rgba(22, 29, 47, 0.75);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --accent-green: #00ff88;
+            --accent-cyan: #00e5ff;
+            --accent-red: #ff4757;
+            --accent-amber: #ffa502;
+            --text-main: #f1f2f6;
+            --text-muted: #a4b0be;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 10% 15%, rgba(0, 255, 136, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 90% 70%, rgba(255, 71, 87, 0.05) 0%, transparent 40%);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Top Navigation Bar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 45px;
+            background: rgba(10, 14, 23, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--card-border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--accent-green);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        nav .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.2s ease;
+        }
+
+        nav .nav-links a:hover,
+        nav .nav-links a.active {
+            color: var(--accent-green);
+        }
+
+        /* Container */
+        .page-container {
+            max-width: 1350px;
+            margin: 35px auto 60px auto;
+            padding: 0 25px;
+        }
+
+        /* Header Section */
+        .header-section {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header-title h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 34px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 30%, var(--accent-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .header-title p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .btn-action:hover {
+            background: rgba(0, 255, 136, 0.15);
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+            transform: translateY(-1px);
+        }
+
+        .btn-action.btn-danger {
+            background: rgba(255, 71, 87, 0.15);
+            border-color: rgba(255, 71, 87, 0.4);
+            color: var(--accent-red);
+        }
+
+        .btn-action.btn-danger:hover {
+            background: var(--accent-red);
+            color: #ffffff;
+        }
+
+        /* Summary Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        /* Controls Filter Bar */
+        .controls-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 18px 24px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn.active {
+            background: rgba(0, 255, 136, 0.18);
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        .search-box {
+            background: #121826;
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 9px 16px;
+            color: #ffffff;
+            font-size: 13px;
+            width: 280px;
+            outline: none;
+        }
+
+        .search-box:focus {
+            border-color: var(--accent-green);
+        }
+
+        /* History Table Card */
+        .table-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            text-align: left;
+        }
+
+        .history-table th {
+            background: #101524;
+            color: var(--text-muted);
+            padding: 16px 20px;
+            font-weight: 600;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .history-table td {
+            padding: 16px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            vertical-align: middle;
+        }
+
+        .history-table tr:hover td {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        /* Thumbnail Image */
+        .thumb-img {
+            width: 64px;
+            height: 64px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid var(--card-border);
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .thumb-img:hover {
+            transform: scale(1.08);
+            border-color: var(--accent-green);
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-high {
+            background: rgba(255, 71, 87, 0.18);
+            color: var(--accent-red);
+            border: 1px solid rgba(255, 71, 87, 0.35);
+        }
+
+        .badge-medium {
+            background: rgba(255, 165, 2, 0.18);
+            color: var(--accent-amber);
+            border: 1px solid rgba(255, 165, 2, 0.35);
+        }
+
+        .badge-low {
+            background: rgba(0, 255, 136, 0.15);
+            color: var(--accent-green);
+            border: 1px solid rgba(0, 255, 136, 0.35);
+        }
+
+        .badge-alert {
+            background: rgba(255, 71, 87, 0.25);
+            color: #ff6b81;
+            border: 1px solid #ff4757;
+            font-weight: 800;
+            animation: pulseMini 1.5s infinite alternate;
+        }
+
+        .badge-safe {
+            background: rgba(0, 255, 136, 0.15);
+            color: var(--accent-green);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+        }
+
+        @keyframes pulseMini {
+            from { box-shadow: 0 0 3px rgba(255, 71, 87, 0.4); }
+            to { box-shadow: 0 0 12px rgba(255, 71, 87, 0.8); }
+        }
+
+        .btn-delete-row {
+            background: transparent;
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            color: var(--accent-red);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-delete-row:hover {
+            background: var(--accent-red);
+            color: #ffffff;
+        }
+
+        /* Modal Preview */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: #121826;
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            max-width: 800px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-img {
+            max-width: 100%;
+            max-height: 550px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .modal-footer {
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #090d16;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .btn-close-modal {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-close-modal:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Empty State */
+        .empty-state {
+            padding: 60px 20px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .empty-state h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 22px;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <nav>
+        <h2>🐾 FarmGuard AI</h2>
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/performance">Performance Analysis</a>
+            <a href="/history" class="active">History Logs</a>
+            <a href="/login">Logout</a>
+        </div>
+    </nav>
+
+    <div class="page-container">
+
+        <!-- Header -->
+        <div class="header-section">
+            <div class="header-title">
+                <h1>Detection History & Audit Trail</h1>
+                <p>Complete record of processed images, animal classifications, threat ratings & buzzer incidents</p>
+            </div>
+            <div class="header-actions">
+                <a href="/performance" class="btn-action">📊 Performance Graphs</a>
+                <a href="/dashboard" class="btn-action">📸 Upload Image</a>
+                {% if history %}
+                <form action="/clear_history" method="POST" onsubmit="return confirm('Are you sure you want to clear all history records? This cannot be undone.');" style="display:inline;">
+                    <button type="submit" class="btn-action btn-danger">🗑️ Clear All History</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Summary Statistics -->
+        {% set total_logs = history|length %}
+        {% set high_count = namespace(value=0) %}
+        {% set medium_count = namespace(value=0) %}
+        {% set buzzer_count = namespace(value=0) %}
+
+        {% for item in history %}
+            {% if item[5] == 'High' %}
+                {% set high_count.value = high_count.value + 1 %}
+            {% elif item[5] == 'Medium' %}
+                {% set medium_count.value = medium_count.value + 1 %}
+            {% endif %}
+            {% if item[6] == 1 %}
+                {% set buzzer_count.value = buzzer_count.value + 1 %}
+            {% endif %}
+        {% endfor %}
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Logged Detections</div>
+                <div class="stat-value">{{ total_logs }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label" style="color: var(--accent-red);">High Risk Incidents</div>
+                <div class="stat-value" style="color: var(--accent-red);">{{ high_count.value }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label" style="color: var(--accent-amber);">Medium Risk Incidents</div>
+                <div class="stat-value" style="color: var(--accent-amber);">{{ medium_count.value }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label" style="color: #ff6b81;">🚨 Buzz Alerts Fired</div>
+                <div class="stat-value" style="color: #ff6b81;">{{ buzzer_count.value }}</div>
+            </div>
+        </div>
+
+        <!-- Controls / Filters -->
+        <div class="controls-card">
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterHistory('all')">All Records</button>
+                <button class="filter-btn" onclick="filterHistory('High')">High Risk</button>
+                <button class="filter-btn" onclick="filterHistory('Medium')">Medium Risk</button>
+                <button class="filter-btn" onclick="filterHistory('Low')">Low / Safe</button>
+                <button class="filter-btn" onclick="filterHistory('Alert')">🚨 Buzzer Active</button>
+            </div>
+            <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search animal, filename..." onkeyup="searchHistory()">
+        </div>
+
+        <!-- Table Card -->
+        <div class="table-card">
+            {% if history %}
+            <table class="history-table" id="historyTable">
+                <thead>
+                    <tr>
+                        <th>Preview</th>
+                        <th>File & Timestamp</th>
+                        <th>Detected Animals</th>
+                        <th>Count</th>
+                        <th>Risk Assessment</th>
+                        <th>Buzz Alert Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in history %}
+                    <tr class="history-row" data-risk="{{ item[5] }}" data-alert="{{ item[6] }}">
+                        <td>
+                            <img src="{{ url_for('static', filename=item[7]) }}" 
+                                 class="thumb-img" 
+                                 alt="Detected image thumbnail"
+                                 onclick="openPreview('{{ url_for('static', filename=item[7]) }}', '{{ item[1] }}', '{{ item[4] }}', '{{ item[5] }}')">
+                        </td>
+                        <td>
+                            <div style="font-weight: 600; color: #ffffff;">{{ item[1] }}</div>
+                            <div style="font-size: 12px; color: var(--text-muted);">🕒 {{ item[2] }}</div>
+                        </td>
+                        <td>
+                            <div style="font-weight: 600; color: var(--text-main);">{{ item[4] }}</div>
+                        </td>
+                        <td>
+                            <span style="font-weight: 700; font-size: 15px;">{{ item[3] }}</span>
+                        </td>
+                        <td>
+                            {% if item[5] == 'High' %}
+                            <span class="badge badge-high">High Risk</span>
+                            {% elif item[5] == 'Medium' %}
+                            <span class="badge badge-medium">Medium Risk</span>
+                            {% else %}
+                            <span class="badge badge-low">{{ item[5] }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if item[6] == 1 %}
+                            <span class="badge badge-alert">🚨 BUZZER FIRED</span>
+                            {% else %}
+                            <span class="badge badge-safe">🟢 SAFE</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <form action="/delete_history/{{ item[0] }}" method="POST" style="display:inline;">
+                                <button type="submit" class="btn-delete-row" title="Delete this entry">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">
+                <h3>No Detection History Found</h3>
+                <p>Upload field images to generate intrusion detection records and performance telemetry.</p>
+                <br>
+                <a href="/dashboard" class="btn-action">Go to Dashboard</a>
+            </div>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <!-- Image Modal -->
+    <div class="modal-overlay" id="imageModal" onclick="closePreview()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <img id="modalImg" class="modal-img" src="" alt="Full Preview">
+            <div class="modal-footer">
+                <div>
+                    <strong id="modalTitle" style="color: #ffffff; font-size: 15px;"></strong>
+                    <div id="modalDesc" style="font-size: 13px; color: var(--text-muted);"></div>
+                </div>
+                <button class="btn-close-modal" onclick="closePreview()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal Preview
+        function openPreview(src, filename, animals, risk) {
+            document.getElementById('modalImg').src = src;
+            document.getElementById('modalTitle').innerText = filename;
+            document.getElementById('modalDesc').innerText = `Species: ${animals} | Risk: ${risk}`;
+            document.getElementById('imageModal').style.display = 'flex';
+        }
+
+        function closePreview() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+
+        // Filtering
+        function filterHistory(filter) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const rows = document.querySelectorAll('.history-row');
+            rows.forEach(row => {
+                const risk = row.getAttribute('data-risk');
+                const alert = row.getAttribute('data-alert');
+
+                if (filter === 'all') {
+                    row.style.display = '';
+                } else if (filter === 'Alert') {
+                    row.style.display = (alert === '1') ? '' : 'none';
+                } else if (filter === 'Low') {
+                    row.style.display = (risk === 'Low' || risk === 'Safe') ? '' : 'none';
+                } else {
+                    row.style.display = (risk === filter) ? '' : 'none';
+                }
+            });
+        }
+
+        // Live Search
+        function searchHistory() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const rows = document.querySelectorAll('.history-row');
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                row.style.display = text.includes(query) ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>

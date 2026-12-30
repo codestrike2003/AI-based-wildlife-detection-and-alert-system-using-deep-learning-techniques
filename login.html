@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: url("https://www.shutterstock.com/image-photo/man-his-elephant-working-rice-260nw-2578686143.jpg") no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+}
+
+/* Dark overlay */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: -1;
+}
+
+/* Navbar */
+nav {
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #00ff88;
+}
+
+/* Login Box */
+.container {
+    width: 380px;
+    margin: 140px auto;
+    padding: 35px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    border-radius: 15px;
+    text-align: center;
+}
+
+.container h2 {
+    margin-bottom: 20px;
+    color: #00ff88;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 12px 0;
+    border-radius: 5px;
+    border: none;
+}
+
+button {
+    padding: 10px 25px;
+    background: #00ff88;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #00cc6a;
+}
+
+.register-link{
+    margin-top:15px;
+    font-size:14px;
+}
+
+.register-link a{
+    color:#00ff88;
+    text-decoration:none;
+}
+
+.register-link a:hover{
+    text-decoration:underline;
+}
+</style>
+
+</head>
+<body>
+
+<nav>
+    <div>
+        <a href="/">Home</a>
+        <a href="/register">Register</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <h2>Login to Your Account</h2>
+
+    <form action="/login" method="POST">
+
+        <input type="email" name="email" placeholder="Email" required>
+
+        <input type="password" name="password" placeholder="Password" required>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <div class="register-link">
+        If you are not registered? 
+        <a href="/register">Register here</a>
+    </div>
+
+</div>
+
+{% if error %}
+<script>
+alert("Invalid Email or Password");
+</script>
+{% endif %}
+
+</body>
+</html>
+```
